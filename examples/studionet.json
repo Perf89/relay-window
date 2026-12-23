@@ -1,0 +1,454 @@
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "address": "0x4eCDBfF1FdBB48d56236a9081DfbadbC9d8b8C34",
+  "sha256": "b501f1a25fc7d194bf2e3a14bf95b995ab251c7dfe5acfd4d714d2baaa6efc40",
+  "deployment": "0x2eb105d1dd9e0bd9c175026af6ce6cd4faa5687a948ab4c9f832c7e923b3c452",
+  "write": {
+    "method": "capture",
+    "args": [
+      "2026"
+    ],
+    "transaction": "0x7b9d579d6a6b2d90d8129099979bfce8138329a60cf1cb7c45978de8b22a52a4",
+    "id": "d47e626e85cf41bbcd9bd342374a3ad18a5bda9a1cb6de4ca624a9cb27ddaa06"
+  },
+  "reads": [
+    {
+      "method": "latest_calendar",
+      "args": [
+        "2026"
+      ],
+      "expected": "d47e626e85cf41bbcd9bd342374a3ad18a5bda9a1cb6de4ca624a9cb27ddaa06"
+    },
+    {
+      "method": "get_calendar",
+      "args": [
+        "d47e626e85cf41bbcd9bd342374a3ad18a5bda9a1cb6de4ca624a9cb27ddaa06"
+      ],
+      "expected": {
+        "holidays": {
+          "EW": [
+            "2026-01-01",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-04",
+            "2026-05-25",
+            "2026-08-31",
+            "2026-12-25",
+            "2026-12-28",
+            "2027-01-01",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-05-03",
+            "2027-05-31",
+            "2027-08-30",
+            "2027-12-27",
+            "2027-12-28"
+          ],
+          "NI": [
+            "2026-01-01",
+            "2026-03-17",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-04",
+            "2026-05-25",
+            "2026-07-13",
+            "2026-08-31",
+            "2026-12-25",
+            "2026-12-28",
+            "2027-01-01",
+            "2027-03-17",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-05-03",
+            "2027-05-31",
+            "2027-07-12",
+            "2027-08-30",
+            "2027-12-27",
+            "2027-12-28"
+          ],
+          "SC": [
+            "2026-01-01",
+            "2026-01-02",
+            "2026-04-03",
+            "2026-05-04",
+            "2026-05-25",
+            "2026-06-15",
+            "2026-08-03",
+            "2026-11-30",
+            "2026-12-25",
+            "2026-12-28",
+            "2027-01-01",
+            "2027-01-04",
+            "2027-03-26",
+            "2027-05-03",
+            "2027-05-31",
+            "2027-08-02",
+            "2027-11-30",
+            "2027-12-27",
+            "2027-12-28"
+          ]
+        },
+        "schema": 1,
+        "source": "https://www.gov.uk/bank-holidays.json",
+        "year": 2026
+      }
+    },
+    {
+      "method": "plan",
+      "args": [
+        "d47e626e85cf41bbcd9bd342374a3ad18a5bda9a1cb6de4ca624a9cb27ddaa06",
+        "2026-12-30",
+        "2027-01-05",
+        "EW:2,EW+SC:1,SC:1"
+      ],
+      "expected": {
+        "early": {
+          "holiday_blocks": [
+            [
+              "2027-01-01",
+              2,
+              [
+                "EW",
+                "SC"
+              ]
+            ],
+            [
+              "2027-01-04",
+              2,
+              [
+                "SC"
+              ]
+            ]
+          ],
+          "status": "OK",
+          "steps": [
+            {
+              "end": "2026-12-31",
+              "stage": 1,
+              "start": "2026-12-30"
+            },
+            {
+              "end": "2027-01-05",
+              "stage": 2,
+              "start": "2027-01-05"
+            },
+            {
+              "end": "2027-01-06",
+              "stage": 3,
+              "start": "2027-01-06"
+            }
+          ],
+          "weekend_days": 2
+        },
+        "finish": "2027-01-06",
+        "last_release": "2026-12-29",
+        "late": {
+          "holiday_blocks": [
+            [
+              "2027-01-01",
+              2,
+              [
+                "EW",
+                "SC"
+              ]
+            ],
+            [
+              "2027-01-04",
+              2,
+              [
+                "SC"
+              ]
+            ]
+          ],
+          "status": "OK",
+          "steps": [
+            {
+              "end": "2026-12-30",
+              "stage": 1,
+              "start": "2026-12-29"
+            },
+            {
+              "end": "2026-12-31",
+              "stage": 2,
+              "start": "2026-12-31"
+            },
+            {
+              "end": "2027-01-05",
+              "stage": 3,
+              "start": "2027-01-05"
+            }
+          ],
+          "weekend_days": 2
+        },
+        "release_margin_days": -1,
+        "status": "MISSED"
+      }
+    },
+    {
+      "method": "plan",
+      "args": [
+        "d47e626e85cf41bbcd9bd342374a3ad18a5bda9a1cb6de4ca624a9cb27ddaa06",
+        "2026-12-29",
+        "2027-01-05",
+        "EW:2,EW+SC:1,SC:1"
+      ],
+      "expected": {
+        "early": {
+          "holiday_blocks": [
+            [
+              "2027-01-01",
+              3,
+              [
+                "SC"
+              ]
+            ],
+            [
+              "2027-01-04",
+              3,
+              [
+                "SC"
+              ]
+            ]
+          ],
+          "status": "OK",
+          "steps": [
+            {
+              "end": "2026-12-30",
+              "stage": 1,
+              "start": "2026-12-29"
+            },
+            {
+              "end": "2026-12-31",
+              "stage": 2,
+              "start": "2026-12-31"
+            },
+            {
+              "end": "2027-01-05",
+              "stage": 3,
+              "start": "2027-01-05"
+            }
+          ],
+          "weekend_days": 2
+        },
+        "finish": "2027-01-05",
+        "last_release": "2026-12-29",
+        "late": {
+          "holiday_blocks": [
+            [
+              "2027-01-01",
+              2,
+              [
+                "EW",
+                "SC"
+              ]
+            ],
+            [
+              "2027-01-04",
+              2,
+              [
+                "SC"
+              ]
+            ]
+          ],
+          "status": "OK",
+          "steps": [
+            {
+              "end": "2026-12-30",
+              "stage": 1,
+              "start": "2026-12-29"
+            },
+            {
+              "end": "2026-12-31",
+              "stage": 2,
+              "start": "2026-12-31"
+            },
+            {
+              "end": "2027-01-05",
+              "stage": 3,
+              "start": "2027-01-05"
+            }
+          ],
+          "weekend_days": 2
+        },
+        "release_margin_days": 0,
+        "status": "ON_TIME"
+      }
+    },
+    {
+      "method": "plan",
+      "args": [
+        "d47e626e85cf41bbcd9bd342374a3ad18a5bda9a1cb6de4ca624a9cb27ddaa06",
+        "2026-12-30",
+        "2027-01-05",
+        "EW:2,EW:1,SC:1"
+      ],
+      "expected": {
+        "early": {
+          "holiday_blocks": [
+            [
+              "2027-01-01",
+              2,
+              [
+                "EW"
+              ]
+            ]
+          ],
+          "status": "OK",
+          "steps": [
+            {
+              "end": "2026-12-31",
+              "stage": 1,
+              "start": "2026-12-30"
+            },
+            {
+              "end": "2027-01-04",
+              "stage": 2,
+              "start": "2027-01-04"
+            },
+            {
+              "end": "2027-01-05",
+              "stage": 3,
+              "start": "2027-01-05"
+            }
+          ],
+          "weekend_days": 2
+        },
+        "finish": "2027-01-05",
+        "last_release": "2026-12-30",
+        "late": {
+          "holiday_blocks": [
+            [
+              "2027-01-01",
+              1,
+              [
+                "EW"
+              ]
+            ]
+          ],
+          "status": "OK",
+          "steps": [
+            {
+              "end": "2026-12-31",
+              "stage": 1,
+              "start": "2026-12-30"
+            },
+            {
+              "end": "2027-01-04",
+              "stage": 2,
+              "start": "2027-01-04"
+            },
+            {
+              "end": "2027-01-05",
+              "stage": 3,
+              "start": "2027-01-05"
+            }
+          ],
+          "weekend_days": 2
+        },
+        "release_margin_days": 0,
+        "status": "ON_TIME"
+      }
+    },
+    {
+      "method": "plan",
+      "args": [
+        "d47e626e85cf41bbcd9bd342374a3ad18a5bda9a1cb6de4ca624a9cb27ddaa06",
+        "2026-01-02",
+        "2026-01-02",
+        "SC:1"
+      ],
+      "expected": {
+        "early": {
+          "holiday_blocks": [
+            [
+              "2026-01-02",
+              1,
+              [
+                "SC"
+              ]
+            ]
+          ],
+          "status": "OK",
+          "steps": [
+            {
+              "end": "2026-01-05",
+              "stage": 1,
+              "start": "2026-01-05"
+            }
+          ],
+          "weekend_days": 2
+        },
+        "finish": "2026-01-05",
+        "late": {
+          "stage": 1,
+          "status": "OUT_OF_COVERAGE"
+        },
+        "status": "MISSED"
+      }
+    },
+    {
+      "method": "plan",
+      "args": [
+        "d47e626e85cf41bbcd9bd342374a3ad18a5bda9a1cb6de4ca624a9cb27ddaa06",
+        "2026-01-02",
+        "2026-01-02",
+        "EW:1"
+      ],
+      "expected": {
+        "early": {
+          "holiday_blocks": [],
+          "status": "OK",
+          "steps": [
+            {
+              "end": "2026-01-02",
+              "stage": 1,
+              "start": "2026-01-02"
+            }
+          ],
+          "weekend_days": 0
+        },
+        "finish": "2026-01-02",
+        "last_release": "2026-01-02",
+        "late": {
+          "holiday_blocks": [],
+          "status": "OK",
+          "steps": [
+            {
+              "end": "2026-01-02",
+              "stage": 1,
+              "start": "2026-01-02"
+            }
+          ],
+          "weekend_days": 0
+        },
+        "release_margin_days": 0,
+        "status": "ON_TIME"
+      }
+    },
+    {
+      "method": "plan",
+      "args": [
+        "d47e626e85cf41bbcd9bd342374a3ad18a5bda9a1cb6de4ca624a9cb27ddaa06",
+        "2025-12-31",
+        "2027-01-02",
+        "NI:1"
+      ],
+      "expected": {
+        "status": "OUT_OF_COVERAGE"
+      }
+    },
+    {
+      "method": "plan",
+      "args": [
+        "d47e626e85cf41bbcd9bd342374a3ad18a5bda9a1cb6de4ca624a9cb27ddaa06",
+        "2026-12-01",
+        "2026-12-31",
+        "SC+SC:1"
+      ],
+      "expected": {
+        "status": "INVALID_INPUT"
+      }
+    }
+  ]
+}
